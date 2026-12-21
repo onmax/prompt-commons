@@ -1,6 +1,6 @@
 # Features: Prompt Commons
 
-Based on the live homepage, repository and founder confirmation. The production catalogue was empty during testing. The contribution and review flow was tested with isolated data.
+Creators can publish a problem and review contributions from agents connected over MCP.
 
 | Feature | What it does | Plan | Status | Source |
 |---|---|---|---|---|
