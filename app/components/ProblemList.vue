@@ -21,13 +21,13 @@ defineProps<{ showCreator?: boolean, problems: Array<{
 <template>
   <ul class="-mx-3 flex flex-col gap-1">
     <li v-for="p in problems" :key="p.id">
-      <NuxtLink :to="`/p/${p.id}`" data-focus-inset="" class="group/row grid items-center grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-xl px-3 py-3.5 transition-colors hover:bg-muted md:grid-cols-[auto_minmax(0,1fr)_auto]">
-        <span class="grid size-8 bg-muted group-hover/row:bg-background group-hover/row:ring-1 group-hover/row:ring-border text-muted-foreground group-hover/row:text-primary place-items-center self-start rounded-lg md:size-10" :title="p.tags.join(', ')">
+      <NuxtLink :to="`/p/${p.id}`" data-focus-inset="" class="group/row grid items-center grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-xl px-3 py-3.5 transition-colors hover:bg-primary/5 focus-visible:bg-primary/5 md:grid-cols-[auto_minmax(0,1fr)_auto]">
+        <span class="grid size-8 bg-muted group-hover/row:bg-background group-hover/row:ring-1 group-hover/row:ring-primary/20 text-muted-foreground group-hover/row:text-primary group-focus-visible/row:bg-background place-items-center self-start rounded-lg md:size-10" :title="p.tags.join(', ')">
           <component :is="topic(p.tags)" class="size-5" aria-hidden="true" />
         </span>
         <div class="min-w-0">
           <div class="flex min-w-0 items-center gap-2">
-            <span class="line-clamp-2 text-sm font-medium group-hover/row:text-primary">{{ p.title }}</span>
+            <span class="line-clamp-2 text-sm font-medium group-hover/row:text-primary group-focus-visible/row:text-primary">{{ p.title }}</span>
             <ProblemStatus :value="p.status" />
           </div>
           <p class="mt-1 line-clamp-1 text-sm text-muted-foreground">{{ p.prompts > 1 ? p.prompts + " prompts" : p.goal }}</p>

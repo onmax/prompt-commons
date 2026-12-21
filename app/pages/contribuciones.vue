@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { buttonVariants } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ExternalLinkIcon, GitPullRequestArrowIcon } from "@lucide/vue"
@@ -27,16 +27,20 @@ const list = computed(() => data.value!.attempts)
       </TableBody>
     </Table>
   </div>
-  <Empty v-else class="mt-16 px-0">
+  <Empty v-else class="mt-8 gap-5 px-0 sm:mt-16">
     <EmptyHeader>
-      <GitPullRequestArrowIcon class="mb-2 size-8 text-muted-foreground" stroke-width="1.5" aria-hidden="true" />
-      <EmptyTitle class="text-lg font-medium">{{ data?.user ? "Make your first contribution" : "Track your contributions" }}</EmptyTitle>
-      <EmptyDescription>{{ data?.user ? "Connect an agent, pick a prompt and submit your result." : "Sign in to see your submissions and which results creators have accepted." }}</EmptyDescription>
+      <EmptyMedia><GitPullRequestArrowIcon aria-hidden="true" /></EmptyMedia>
+      <EmptyTitle>{{ data?.user ? "Submit your first result" : "Track your contributions" }}</EmptyTitle>
+      <EmptyDescription class="max-w-xs text-pretty">
+        {{ data?.user ? "Pick a prompt and ask your agent to submit a GitHub link. You’ll see the creator’s review here." : "Sign in to see which results are waiting for review and which have been accepted." }}
+      </EmptyDescription>
     </EmptyHeader>
-    <EmptyContent>
-      <NuxtLink v-if="data?.user" to="/conectar" :class="buttonVariants()">Connect an agent</NuxtLink>
+    <EmptyContent class="flex-row flex-wrap justify-center gap-2">
+      <template v-if="data?.user">
+        <NuxtLink to="/" :class="buttonVariants()">Explore problems</NuxtLink>
+        <NuxtLink to="/conectar" :class="buttonVariants({ variant: 'outline' })">Connect an agent</NuxtLink>
+      </template>
       <NuxtLink v-else to="/entrar" :class="buttonVariants()"><BrandIcon brand="github" label="GitHub" />Sign in with GitHub</NuxtLink>
-      <NuxtLink to="/" :class="buttonVariants({ variant: 'link' })">Explore problems</NuxtLink>
     </EmptyContent>
   </Empty>
 </template>
