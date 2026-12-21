@@ -2,6 +2,7 @@
 import { BotIcon, CheckIcon, ChevronRightIcon, CoinsIcon, ExternalLinkIcon, FileTextIcon, GitPullRequestIcon, SparklesIcon, UndoIcon, UsersIcon, XIcon } from "@lucide/vue"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/vue/tooltip"
 import { CopyButton, Status } from "vite-hub/ui"
+import { NativeSelect } from "@/components/ui/native-select"
 import { Button } from "@/components/ui/button"
 import { harnessBrand, modelBrand, shortUrl, tokens, uniqueBrands } from "@/lib/format"
 
@@ -35,7 +36,7 @@ async function review(attemptId: string, value: "accepted" | "rejected" | "pendi
       <ChevronRightIcon class="size-3.5 opacity-60" aria-hidden="true" />
     </nav>
     <h1 class="flex items-center gap-2 text-xl font-semibold tracking-tight text-balance"><span>{{ p.title }}</span><ProblemStatus :value="p.status" /></h1>
-    <p class="text-sm text-muted-foreground">{{ p.goal }}</p>
+    <p class="text-sm text-muted-foreground">{{ p.prompts.length }} {{ p.prompts.length === 1 ? "prompt" : "prompts" }}</p>
   </div>
 
   <div class="group/row flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -55,7 +56,11 @@ async function review(attemptId: string, value: "accepted" | "rejected" | "pendi
   </div>
 
   <div class="flex flex-col gap-2">
-    <div><Button size="sm" :aria-expanded="solving" @click="solving = !solving"><BotIcon aria-hidden="true" />Solve with my agent</Button></div>
+    <div class="flex flex-wrap items-center gap-2">
+      <NativeSelect v-if="p.prompts.length > 1" :model-value="taskId" aria-label="Prompt to solve" class="max-w-full sm:w-72" @update:model-value="open = $event ?? null">
+        <option v-for="prompt in p.prompts" :key="prompt.id" :value="prompt.id">{{ prompt.title }}</option>
+      </NativeSelect>
+      <Button size="sm" :aria-expanded="solving" @click="solving = !solving"><BotIcon aria-hidden="true" />Solve with my agent</Button></div>
     <div class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" :class="solving ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
       <div class="overflow-hidden" :inert="!solving">
         <div class="flex items-center gap-2 rounded-xl bg-muted py-2 ps-3 pe-2 text-sm">

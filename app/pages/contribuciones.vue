@@ -14,7 +14,7 @@ const list = computed(() => data.value!.attempts)
   <PageHead title="My contributions" />
   <div v-if="list.length" class="-mx-3">
     <Table>
-      <TableHeader><TableRow class="hover:bg-transparent"><TableHead>Prompt</TableHead><TableHead>Model</TableHead><TableHead>Harness</TableHead><TableHead><span class="sr-only">Result</span></TableHead><TableHead><span class="sr-only">Scan</span></TableHead><TableHead><span class="sr-only">Review</span></TableHead></TableRow></TableHeader>
+      <TableHeader><TableRow class="hover:bg-transparent"><TableHead>Prompt</TableHead><TableHead>Model</TableHead><TableHead>Agent</TableHead><TableHead><span class="sr-only">Result</span></TableHead><TableHead><span class="sr-only">Scan</span></TableHead><TableHead><span class="sr-only">Review</span></TableHead></TableRow></TableHeader>
       <TableBody>
         <TableRow v-for="a in list" :key="a.id">
           <TableCell class="max-w-64"><NuxtLink :to="`/p/${a.problemId}`" class="block truncate font-medium hover:underline">{{ a.problemTitle }}</NuxtLink><div class="truncate text-xs text-muted-foreground">{{ a.promptTitle }}</div></TableCell>

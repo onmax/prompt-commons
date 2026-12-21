@@ -39,7 +39,7 @@ export interface Attempt {
   harness: string
   /** Declared by the agent. We cannot verify it, so rankings never sort by it. */
   tokens: number
-  /** Optional hash of the session transcript, supplied by the harness. We cannot verify it by itself: it only marks the attempt as "con prueba". */
+  /** Optional hash of the session transcript, supplied by the harness. We cannot verify it by itself: it only marks the attempt as having a digest. */
   usageProof?: string
   result: string
   answer: string

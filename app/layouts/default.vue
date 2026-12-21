@@ -4,6 +4,7 @@ import { BookOpenIcon, GitPullRequestArrowIcon, LogOutIcon, PlugIcon, SearchIcon
 import type { AppShellGroup } from "@/components/AppShell.vue"
 import { Button, buttonVariants } from "@/components/ui/button"
 
+const { socials } = useAppConfig()
 const route = useRoute()
 const { user } = await useSession()
 const nav = {
@@ -39,12 +40,18 @@ async function signOut() {
       </NuxtLink>
     </template>
     <template #footer>
+      <nav aria-label="Social links" class="flex gap-1 group-data-[collapsible=icon]:flex-col">
+        <a v-for="(url, brand) in socials" :key="brand" :href="url" target="_blank" rel="noopener noreferrer"
+          :class="buttonVariants({ variant: 'ghost', size: 'icon-sm' })">
+          <BrandIcon :brand="brand" :label="brand === 'x' ? 'Maxi on X' : 'Maxi on GitHub'" />
+        </a>
+      </nav>
       <div class="flex min-w-0 items-center gap-2 group-data-[collapsible=icon]:justify-center">
         <template v-if="user">
           <UserAvatar :login="user.login" :name="user.name" class="size-7" />
           <div class="min-w-0 flex-1 leading-tight group-data-[collapsible=icon]:hidden">
             <div class="truncate text-sm">{{ user.name }}</div>
-            <div class="truncate text-xs text-muted-foreground">{{ user.login }}</div>
+            <div v-if="user.login !== user.name" class="truncate text-xs text-muted-foreground">{{ user.login }}</div>
           </div>
           <Button variant="ghost" size="icon-sm" title="Sign out" aria-label="Sign out" class="group-data-[collapsible=icon]:hidden" @click="signOut"><LogOutIcon aria-hidden="true" /></Button>
         </template>

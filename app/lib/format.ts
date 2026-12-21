@@ -15,7 +15,7 @@ export const reviewStatus: Record<string, { label: string, tone: Tone }> = {
   rejected: { label: "Rejected", tone: "error" },
 }
 export const scanStatus: Record<string, { label: string, tone: Tone }> = {
-  passed: { label: "No secrets detected", tone: "success" },
+  passed: { label: "No secrets detected in the submission text or URL. Linked files were not checked.", tone: "success" },
   flagged: { label: "Flagged", tone: "error" },
 }
 
