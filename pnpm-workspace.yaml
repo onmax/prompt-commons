@@ -1,0 +1,26 @@
+minimumReleaseAgeExclude:
+  - '@vite-hub/bundle@0.16.0'
+  - '@vite-hub/cli@0.16.0'
+  - '@vite-hub/env@0.16.0'
+  - '@vite-hub/forms@0.16.0'
+  - '@vite-hub/kit@0.16.0'
+  - '@vite-hub/kv@0.16.0'
+  - '@vite-hub/mcp@0.16.0'
+  - '@vite-hub/runtime@0.16.0'
+  - '@vite-hub/source@0.16.0'
+  - vite-hub@0.16.0
+  - '@vite-hub/auth@0.16.0'
+  - '@vite-hub/blob@0.16.0'
+  - '@vite-hub/comments@0.16.0'
+  - '@vite-hub/database@0.16.0'
+  - '@vite-hub/forge@0.16.0'
+  - '@vite-hub/markdown-template@0.16.0'
+  - '@vite-hub/realtime@0.16.0'
+  - '@vite-hub/sandbox@0.16.0'
+  - '@vite-hub/ui@0.16.0'
+  - '@vite-hub/web-container@0.16.0'
+  - '@vite-hub/workspace@0.16.0'
+  - unlogo@0.1.0
+allowBuilds:
+  esbuild: true
+  workerd: true
