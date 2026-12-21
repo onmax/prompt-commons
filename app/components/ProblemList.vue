@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { AccessibilityIcon, AlertCircleIcon, FlaskConicalIcon, InboxIcon, LanguagesIcon, MessageSquareTextIcon, SigmaIcon, UsersIcon } from "@lucide/vue"
+import { submissionSummary } from "@/lib/format"
 import type { Requirements } from "~~/shared/catalog"
 
 const topics = new Map([
@@ -37,7 +38,7 @@ defineProps<{ showCreator?: boolean, problems: Array<{
         </div>
         <div class="col-start-2 flex items-center gap-4 text-sm md:col-start-3 tabular-nums text-muted-foreground">
           <span v-if="!showCreator && p.pending" class="inline-flex items-center gap-1" :title="`${p.pending} pending review`"><AlertCircleIcon class="size-3.5 opacity-70" aria-hidden="true" />{{ p.pending }}</span>
-          <span class="inline-flex items-center gap-1" :title="`${p.attempts} submissions from ${p.donors} ${p.donors === 1 ? 'contributor' : 'contributors'}`"><UsersIcon class="size-3.5 opacity-70" aria-hidden="true" /><span class="sr-only">Submissions</span>{{ p.attempts }}</span>
+          <span class="inline-flex items-center gap-1" :title="submissionSummary(p.attempts, p.donors)"><UsersIcon class="size-3.5 opacity-70" aria-hidden="true" /><span class="sr-only">Submissions</span>{{ p.attempts }}</span>
         </div>
       </NuxtLink>
     </li>

@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/vue/tooltip"
 import { CopyButton, Status } from "vite-hub/ui"
 import { NativeSelect } from "@/components/ui/native-select"
 import { Button } from "@/components/ui/button"
-import { harnessBrand, modelBrand, shortUrl, tokens, uniqueBrands } from "@/lib/format"
+import { harnessBrand, modelBrand, shortUrl, submissionSummary, tokens, uniqueBrands } from "@/lib/format"
 
 const route = useRoute()
 const id = String(route.params.id)
@@ -75,8 +75,8 @@ async function review(attemptId: string, value: "accepted" | "rejected" | "pendi
     <li v-for="(x, i) in p.prompts" :key="x.id">
       <button type="button" data-focus-inset="" :aria-expanded="open === x.id" class="group/row flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-start text-sm transition-colors hover:bg-muted" @click="toggle(x.id)">
         <span class="w-5 text-muted-foreground tabular-nums">{{ i + 1 }}</span>
-        <span class="min-w-0 flex-1 truncate font-medium">{{ x.title }}</span>
-        <span class="inline-flex items-center gap-1 tabular-nums text-muted-foreground" :title="`${x.attempts} submissions from ${x.donors} people`"><UsersIcon class="size-3.5 opacity-60" aria-hidden="true" />{{ x.attempts }}<span class="sr-only">submissions</span></span>
+        <span class="min-w-0 flex-1 break-words font-medium">{{ x.title }}</span>
+        <span class="inline-flex items-center gap-1 tabular-nums text-muted-foreground" :title="submissionSummary(x.attempts, x.donors)"><UsersIcon class="size-3.5 opacity-60" aria-hidden="true" /><span aria-hidden="true">{{ x.attempts }}</span><span class="sr-only">{{ submissionSummary(x.attempts, x.donors) }}</span></span>
         <span class="inline-flex w-4 justify-center" :title="x.agreement.total > 1 ? `${x.agreement.matching} of ${x.agreement.total} agree` : undefined">
           <Status v-if="x.agreement.total > 1" :tone="x.agreement.matching === x.agreement.total ? 'success' : x.agreement.matching * 2 > x.agreement.total ? 'warning' : 'error'" />
         </span>
@@ -84,7 +84,7 @@ async function review(attemptId: string, value: "accepted" | "rejected" | "pendi
       </button>
       <div class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" :class="open === x.id ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
         <div class="overflow-hidden" :inert="open !== x.id">
-          <p class="whitespace-pre-wrap break-words px-3 py-2 text-sm">{{ x.text }}</p>
+          <p class="whitespace-pre-wrap break-words px-3 py-2 text-sm">{{ x.text.startsWith(x.title + '\n') ? x.text.slice(x.title.length + 1) : x.text }}</p>
           <ul v-if="attemptsOf(x.id).length" class="flex flex-col py-1 ps-8">
             <li v-for="a in attemptsOf(x.id)" :key="a.id" class="group/row flex items-center gap-3 rounded-xl px-3 py-1.5 text-sm transition-colors hover:bg-muted">
               <UserAvatar :login="a.donor" class="size-5" />

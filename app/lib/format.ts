@@ -1,5 +1,8 @@
 import { harnessCatalog, modelCatalog } from "~~/shared/catalog"
 
+export const submissionSummary = (attempts: number, donors: number) =>
+  `${attempts} ${attempts === 1 ? "submission" : "submissions"} from ${donors} ${donors === 1 ? "contributor" : "contributors"}`
+
 export const tokens = (n: number) => n >= 1_000_000 ? `${(n / 1_000_000).toFixed(n % 1_000_000 ? 1 : 0)} M` : n >= 1000 ? `${Math.round(n / 1000)} k` : String(n)
 
 type Tone = "neutral" | "success" | "warning" | "error" | "info"

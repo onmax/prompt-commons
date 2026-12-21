@@ -15,7 +15,7 @@ const logos = computed(() => uniqueBrands([
   ...(anyHarness.value ? [] : harnessCatalog.filter(c => props.harnesses.includes(c.id)).map(c => ({ brand: c.brand, label: c.id }))),
 ]))
 const label = computed(() => unrestricted.value ? "Any model or agent" : "Only accepts")
-const hint = computed(() => unrestricted.value ? "Any" : "Only these models and agents are accepted")
+const hint = computed(() => unrestricted.value ? label.value : "Only these models and agents are accepted")
 </script>
 
 <template>
