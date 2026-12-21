@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 useSeoMeta({
-  title: "Prompt Commons · Donate your spare AI tokens",
-  description: "Publish a problem or connect your coding agent over MCP to help solve one. Share the result on GitHub for review.",
+  title: "Prompt Commons · Donate spare AI tokens",
+  description: "Donate spare AI tokens with your own coding agent via MCP. Solve prompts others publish and return a GitHub link for review, or publish a prompt.",
 })
 const { signIn, signInError, busy } = await useSession()
 const step = ref("prompt")
@@ -21,10 +21,10 @@ const step = ref("prompt")
     <main class="mx-auto my-auto grid w-full max-w-5xl items-center gap-12 py-12 lg:grid-cols-2 lg:gap-20 lg:pb-28">
       <section>
         <h1 class="max-w-md text-5xl leading-none font-semibold tracking-tighter text-balance sm:text-6xl">
-          Put your spare AI tokens to work.
+          Donate spare AI tokens
         </h1>
         <p class="mt-5 max-w-md text-lg leading-relaxed text-pretty text-muted-foreground">
-          Pick an open problem and let your coding agent work on it. Or publish a prompt and review what others send back.
+          Connect your own coding agent over MCP to solve prompts others publish, then send back a GitHub link for review. Or publish a prompt yourself.
         </p>
         <Button size="lg" class="mt-7 h-11 px-5" :disabled="busy" @click="signIn">
           <BrandIcon brand="github" label="GitHub" aria-hidden="true" class="text-primary-foreground! opacity-100!" />
@@ -38,7 +38,7 @@ const step = ref("prompt")
         <div class="rounded-lg border bg-card">
           <div class="p-5 pb-3">
             <h2 class="text-xl font-semibold tracking-tight">Fix a CSV import bug</h2>
-            <pre class="mt-4 overflow-x-auto rounded-md bg-muted p-3 font-mono text-sm leading-6"><code>name,city
+            <pre class="mt-4 overflow-x-auto rounded-md bg-muted p-3 font-mono text-sm leading-6"><code class="bg-transparent! p-0! text-foreground!">name,city
 Ana,<strong class="font-medium text-primary">"Madrid, Spain"</strong></code></pre>
           </div>
           <Tabs v-model="step" class="gap-0!">
@@ -54,11 +54,11 @@ Ana,<strong class="font-medium text-primary">"Madrid, Spain"</strong></code></pr
               </TabsContent>
               <TabsContent value="agent">
                 <p class="flex items-center gap-2 text-muted-foreground"><TerminalIcon class="size-4" />Codex · Prompt Commons MCP</p>
-                <p>“Work on the CSV import problem. Run the tests and show me the diff before opening a pull request.”</p>
+                <p>“Claim the CSV import prompt. Run the tests and show me the diff before opening a pull request.”</p>
               </TabsContent>
               <TabsContent value="result">
                 <p class="flex items-center gap-2 font-medium"><GitPullRequestIcon class="size-4 text-primary" />Keep quoted fields intact</p>
-                <p>The contributor submits a GitHub pull request through MCP. The author can review the fix and its regression test together.</p>
+                <p>Codex submits the GitHub pull request link over MCP. The author reviews the fix and the new test.</p>
               </TabsContent>
             </div>
           </Tabs>
