@@ -71,9 +71,9 @@ function pick(login: string) {
         <span class="text-sm tabular-nums text-muted-foreground">{{ i + 1 }}</span>
         <span class="flex min-w-0 items-center gap-3">
           <UserAvatar :login="d.donor" :name="d.name" class="size-8" />
-          <span class="min-w-0 leading-tight"><span class="block truncate text-sm">{{ d.name }}</span><span class="block truncate text-xs text-muted-foreground">{{ d.donor }}</span></span>
+          <span class="min-w-0 leading-tight"><span class="block truncate text-sm">{{ d.name }}</span></span>
         </span>
-        <span class="text-end text-sm tabular-nums" title="Accepted results">{{ d.accepted }}<span class="ms-1 text-xs text-muted-foreground">accepted</span></span>
+        <span class="text-end text-sm tabular-nums" title="Accepted results">{{ d.accepted }}<span class="text-xs text-muted-foreground"> accepted</span></span>
       </li>
     </ol>
   </section>
@@ -85,9 +85,9 @@ function pick(login: string) {
         <Button variant="ghost" :aria-pressed="only === c.creator" class="group/row h-auto w-full justify-start gap-4 rounded-xl px-3 py-2.5 font-normal" :class="only === c.creator ? 'bg-muted' : ''" @click="pick(c.creator)">
           <span class="w-5 text-start text-sm tabular-nums text-muted-foreground">{{ i + 1 }}</span>
           <UserAvatar :login="c.creator" :name="c.name" class="size-8" />
-          <span class="min-w-0 flex-1 text-start leading-tight"><span class="block truncate text-sm">{{ c.name }}</span><span class="block truncate text-xs text-muted-foreground">{{ c.problems }} problems · {{ c.donors }} people</span></span>
+          <span class="min-w-0 flex-1 text-start leading-tight"><span class="block truncate text-sm">{{ c.name }}</span><span class="block truncate text-xs text-muted-foreground">{{ c.problems }} {{ c.problems === 1 ? "problem" : "problems" }} · {{ c.donors }} {{ c.donors === 1 ? "contributor" : "contributors" }}</span></span>
           <span class="hidden h-1.5 w-28 overflow-hidden rounded-full bg-muted lg:block" aria-hidden="true"><span class="block h-full rounded-full bg-primary" :style="{ width: `${(c.accepted / topAccepted) * 100}%` }" /></span>
-          <span class="w-24 text-end text-sm tabular-nums" title="Accepted results">{{ c.accepted }}<span class="ms-1 text-xs text-muted-foreground">accepted</span></span>
+          <span class="w-24 text-end text-sm tabular-nums" title="Accepted results">{{ c.accepted }}<span class="text-xs text-muted-foreground"> accepted</span></span>
         </Button>
       </li>
     </ol>

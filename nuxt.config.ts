@@ -10,7 +10,7 @@ export default defineNuxtConfig({
     name: "prompt-commons",
     host: "cloudflare",
     cloudflare: { vars: true },
-    console: { access: "auth" },
+    console: true,
     auth: { redirects: { login: "/entrar" } },
     database: { driver: "cloudflare", databaseName: "prompt-commons", databaseId: "f915a6a4-d696-4876-b215-8337f990d29a", migrateOnDeploy: true },
     mcp: { auth: true, instructions: "Use tasks_list to find prompts, task_claim to get instructions and task_submit to share your result." },

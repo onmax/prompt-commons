@@ -12,7 +12,7 @@ const topics = new Map([
 const topic = (tags: string[]) => topics.get(tags[0] ?? "") ?? MessageSquareTextIcon
 
 defineProps<{ showCreator?: boolean, problems: Array<{
-  tags: string[], creator: string, id: string, title: string, goal: string, status: string, attempts: number, donors: number, pending: number,
+  tags: string[], creator: string, id: string, title: string, goal: string, prompts: number, status: string, attempts: number, donors: number, pending: number,
   requirements: Requirements
 }> }>()
 </script>
@@ -29,15 +29,15 @@ defineProps<{ showCreator?: boolean, problems: Array<{
             <span class="line-clamp-2 text-sm font-medium group-hover/row:text-primary">{{ p.title }}</span>
             <ProblemStatus :value="p.status" />
           </div>
-          <p class="mt-1 line-clamp-1 text-sm text-muted-foreground">{{ p.goal }}</p>
+          <p class="mt-1 line-clamp-1 text-sm text-muted-foreground">{{ p.prompts > 1 ? p.prompts + " prompts" : p.goal }}</p>
           <div v-if="showCreator" class="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
             <UserAvatar :login="p.creator" class="size-5" />@{{ p.creator }}
           </div>
           <div v-else class="mt-2.5"><AllowList :models="p.requirements.allowedModels" :harnesses="p.requirements.allowedHarnesses" /></div>
         </div>
         <div class="col-start-2 flex items-center gap-4 text-sm md:col-start-3 tabular-nums text-muted-foreground">
-          <span v-if="p.pending" class="inline-flex items-center gap-1" :title="`${p.pending} pending review`"><AlertCircleIcon class="size-3.5 opacity-70" aria-hidden="true" />{{ p.pending }}</span>
-          <span class="inline-flex items-center gap-1" :title="`${p.attempts} submissions from ${p.donors} people`"><UsersIcon class="size-3.5 opacity-70" aria-hidden="true" /><span class="sr-only">Submissions</span>{{ p.attempts }}</span>
+          <span v-if="!showCreator && p.pending" class="inline-flex items-center gap-1" :title="`${p.pending} pending review`"><AlertCircleIcon class="size-3.5 opacity-70" aria-hidden="true" />{{ p.pending }}</span>
+          <span class="inline-flex items-center gap-1" :title="`${p.attempts} submissions from ${p.donors} ${p.donors === 1 ? 'contributor' : 'contributors'}`"><UsersIcon class="size-3.5 opacity-70" aria-hidden="true" /><span class="sr-only">Submissions</span>{{ p.attempts }}</span>
         </div>
       </NuxtLink>
     </li>

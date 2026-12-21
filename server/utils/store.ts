@@ -156,7 +156,7 @@ export function rankings(db: Catalogue) {
 // --- writing ---
 
 export async function createProblem(user: Account, input: Omit<Problem, "id" | "creator" | "status" | "createdAt" | "prompts"> & { prompts: string[] }) {
-  const base = input.title.toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "problema"
+  const base = input.title.toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "problem"
   const { db } = useDatabase("default")
   const id = `${base}-${crypto.randomUUID().slice(0, 12)}`
   const problem: Problem = {

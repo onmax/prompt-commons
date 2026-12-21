@@ -3,6 +3,8 @@ import { readFileSync, readdirSync } from "node:fs"
 import { registerHooks } from "node:module"
 import { DatabaseSync } from "node:sqlite"
 import test from "node:test"
+import { defineAuth } from "vite-hub/auth"
+import { signIn } from "@vite-hub/auth/test"
 import { drizzle } from "drizzle-orm/node-sqlite"
 
 // Resolve the Nuxt shared alias and the extensionless server import in Node's TS loader.
@@ -24,8 +26,11 @@ test("a claim belongs to one contributor and only the publisher can review", asy
   const db = drizzle({ client: sqlite })
   globalThis.useDatabase = () => ({ db })
   t.after(() => { delete globalThis.useDatabase })
-  const author = { id: "1", name: "author" }
-  const donor = { id: "2", name: "donor" }
+  const secret = crypto.randomUUID()
+  const auth = defineAuth(() => ({ database: "memory", secret, baseURL: "http://localhost" }))
+  const { user: author } = await signIn({ name: "author", email: "author@example.com" }, auth)
+  const { user: donor } = await signIn({ name: "donor", email: "donor@example.com" }, auth)
+  assert.notEqual(author.id, donor.id)
   const task = await store.createProblem(author, {
     title: "Test", goal: "Test", prompts: ["Verify a result"], tags: [], repos: [], skills: [], optionalMcps: [],
     budget: 200, destination: { kind: "own" },
