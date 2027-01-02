@@ -5,6 +5,8 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
   components: [{ path: "~/components", extensions: [".vue"], pathPrefix: false }],
   app: { head: { title: "Prompt Commons", htmlAttrs: { lang: "en" } } },
+  // Vite, not Nitro, has to bundle these components: they import KaTeX's stylesheet, which Nitro cannot bundle.
+  build: { transpile: ["vite-hub/ui"] },
   vite: { plugins: [tailwindcss()] },
   vitehub: {
     name: "prompt-commons",

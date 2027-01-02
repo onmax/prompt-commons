@@ -1,3 +1,4 @@
+blockExoticSubdeps: false
 minimumReleaseAgeExclude:
   - '@vite-hub/bundle@0.16.0'
   - '@vite-hub/cli@0.16.0'

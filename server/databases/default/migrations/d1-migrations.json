@@ -1,3 +1,4 @@
 {
-  "20261221091927_salty_the_hand": "0000_salty_the_hand.sql"
+  "20261221091927_salty_the_hand": "0000_salty_the_hand.sql",
+  "20270102113200_auth_unique_indexes": "0001_auth_unique_indexes.sql"
 }
